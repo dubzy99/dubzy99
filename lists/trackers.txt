@@ -1,0 +1,7 @@
+# Telemetry / usage-reporting components. Removed for user 0.
+com.google.android.tvbugreportsender
+com.google.android.tv.bugreportsender
+com.google.android.partnersetup            # partner/OEM ad & bookmark config
+com.google.android.apps.tv.launcherx.ads
+com.android.traceur                        # system tracing
+com.android.wallpaperbackup

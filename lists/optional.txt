@@ -1,0 +1,13 @@
+# Only removed with `./tvtune.sh debloat --aggressive`.
+# Pre-installed streaming apps (reinstall from Play Store any time):
+com.netflix.ninja
+com.amazon.amazonvideo.livingroom
+com.disney.disneyplus
+com.spotify.tv.android
+tv.rakuten.app
+com.google.android.youtube.tv
+com.google.android.youtube.tvkids
+# Features some people use:
+com.google.android.backdrop                # Ambient mode (photo screensaver)
+com.google.android.apps.mediashell         # Chromecast built-in
+com.google.android.katniss                 # Google Assistant / voice search

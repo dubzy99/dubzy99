@@ -1,0 +1,16 @@
+# Removed with `pm uninstall --user 0` (reversible: ./tvtune.sh restore)
+# Packages missing on your TV are skipped automatically.
+
+# --- Google extras nobody asked for ---
+com.google.android.tvrecommendations      # "sponsored" rows / recommendation feed
+com.google.android.leanbacklauncher.recommendations
+com.google.android.feedback                # feedback / crash upload
+com.google.android.play.games
+com.google.android.videos                  # Play Movies / Google TV store
+com.google.android.music
+com.google.android.youtube.tvmusic
+com.google.android.marvin.talkback         # screen reader (re-install if you use it)
+com.android.printspooler                   # printing on a TV
+com.android.bips
+com.android.providers.partnerbookmarks
+com.android.dreams.basic                   # basic screensaver
