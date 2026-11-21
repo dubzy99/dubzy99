@@ -1,0 +1,68 @@
+name: Build TVTune app
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+    paths: ["tvtune_gui.py", "lists/**", ".github/workflows/build-app.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            artifact: TVTune-Windows
+          - os: macos-latest
+            artifact: TVTune-macOS
+          - os: ubuntu-latest
+            artifact: TVTune-Linux
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PyInstaller
+        run: pip install pyinstaller==6.11.1
+      - name: Build
+        shell: bash
+        run: pyinstaller --noconfirm --windowed --onefile --name TVTune --add-data "lists:lists" tvtune_gui.py
+      - name: Package
+        shell: bash
+        run: |
+          mkdir out
+          case "${{ runner.os }}" in
+            Windows) cp dist/TVTune.exe out/ ;;
+            macOS)   (cd dist && ditto -c -k --keepParent TVTune.app ../out/TVTune-macOS.zip) ;;
+            Linux)   cp dist/TVTune out/ && chmod +x out/TVTune ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: out/*
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+      - name: Rename
+        run: |
+          mv dist/TVTune-Windows/TVTune.exe dist/TVTune-Windows.exe
+          mv dist/TVTune-Linux/TVTune dist/TVTune-Linux
+          mv dist/TVTune-macOS/TVTune-macOS.zip dist/TVTune-macOS.zip
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/TVTune-Windows.exe
+            dist/TVTune-macOS.zip
+            dist/TVTune-Linux

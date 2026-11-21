@@ -10,6 +10,39 @@ without root and without flashing anything.
 > only. That's why `restore` can always undo them, and why they survive updates
 > (a firmware update may bring a few apps back; just re-run `debloat`).
 
+## The TVTune app (easiest)
+
+A desktop app that controls your TV live over Wi-Fi. No command line needed.
+
+![pages](https://img.shields.io/badge/pages-Connect%20·%20Performance%20·%20Privacy%20·%20Apps%20·%20Home%20screen%20·%20Live%20view-5b8cff)
+
+| Page | What you can do, live |
+|---|---|
+| **Connect** | Connect by IP (or USB), see model / Android / kernel / free RAM, **one-click optimise** and **undo everything** |
+| **Performance** | Animation-speed slider (0×–1.5×), Wi-Fi/Bluetooth background scanning, pre-compile apps, clear caches, free RAM |
+| **Privacy** | Tracker-blocking Private DNS (AdGuard, Mullvad, Cloudflare, or your own NextDNS), Google diagnostic-upload switches |
+| **Apps & bloat** | Every package on the TV with a category (Tracker / Bloat / Philips / Google…). Search, remove or restore any of them. Core system parts are locked |
+| **Home screen** | Install a launcher APK, pick which app is the home screen, turn the stock Google TV home off or on |
+| **Live view & remote** | Mirror of the TV screen in the app, a full remote (D-pad, volume, input, power), and typing text on the TV |
+
+### Install
+1. Open the **Actions** tab on GitHub › latest **Build TVTune app** run › download
+   `TVTune-Windows`, `TVTune-macOS` or `TVTune-Linux`.
+   (Pushing a tag like `v1.0.0` also publishes them on the **Releases** page.)
+2. **Windows:** run `TVTune.exe`. SmartScreen may warn because the app isn't code-signed: click *More info › Run anyway*.
+   **macOS:** unzip, then right-click `TVTune.app` › *Open* the first time (it isn't notarised).
+   **Linux:** `chmod +x TVTune && ./TVTune`.
+3. If you don't have `adb`, click **Get ADB** in the app. It downloads Google's official platform-tools.
+
+Or run from source with any Python 3.8+: `python3 tvtune_gui.py`
+(on Linux you may need `sudo apt install python3-tk`).
+
+The app keeps its settings and a log of removed apps in `~/.tvtune/`.
+
+---
+
+The rest of this page covers the `tvtune.sh` command-line script, which does the same things from a terminal.
+
 ## 1. Prepare the TV (once)
 1. **Settings > System > About**: press OK on **Android TV OS build** 7 times. Developer mode is now on.
 2. **Settings > System > Developer options**: turn on **USB debugging** (and **Network debugging** if it's listed).
