@@ -37,7 +37,21 @@ jobs:
 
       - name: Build debug APK
         working-directory: launcher
-        run: gradle assembleDebug --no-daemon
+        shell: bash
+        run: |
+          set -o pipefail
+          gradle assembleDebug --no-daemon --stacktrace 2>&1 | tee "$RUNNER_TEMP/build.log"
+
+      - name: Show errors on the run summary page
+        if: failure()
+        shell: bash
+        run: |
+          {
+            echo "## Build failed: last 150 lines of the log"
+            echo '```'
+            tail -n 150 "$RUNNER_TEMP/build.log" || echo "no log written"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v4
         with:
