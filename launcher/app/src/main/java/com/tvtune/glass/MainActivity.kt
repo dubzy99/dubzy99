@@ -181,7 +181,7 @@ class MainActivity : Activity() {
     private fun buildTile(pm: PackageManager, ri: ResolveInfo): View {
         val label = ri.loadLabel(pm).toString()
         // TV apps usually ship a banner (16:9). Fall back to the square icon.
-        val art: Drawable? = ri.loadBanner(pm) ?: ri.loadIcon(pm)
+        val art: Drawable? = ri.activityInfo.loadBanner(pm) ?: ri.loadIcon(pm)
 
         val img = ImageView(this).apply {
             setImageDrawable(art)
