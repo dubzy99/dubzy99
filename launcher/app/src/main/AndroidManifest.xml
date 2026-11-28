@@ -19,7 +19,7 @@
     <application
         android:allowBackup="false"
         android:label="Glass Home"
-        android:theme="@android:style/Theme.Leanback">
+        android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
 
         <activity
             android:name=".MainActivity"
