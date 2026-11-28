@@ -20,10 +20,16 @@ jobs:
       # The Ubuntu runner ships with the Android SDK already installed.
       - name: Install Android SDK platform
         run: |
-          export ANDROID_HOME="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
-          echo "SDK at: $ANDROID_HOME"
-          yes | sdkmanager --licenses >/dev/null || true
-          sdkmanager "platforms;android-34" "build-tools;34.0.0"
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "SDK at: $SDK"
+          SDKM="$(find "$SDK/cmdline-tools" -name sdkmanager -type f 2>/dev/null | head -n1)"
+          if [ -n "$SDKM" ]; then
+            yes | "$SDKM" --licenses >/dev/null 2>&1 || true
+            "$SDKM" "platforms;android-34" "build-tools;34.0.0"
+          else
+            echo "sdkmanager not found; checking preinstalled platforms"
+          fi
+          ls "$SDK/platforms" || true
 
       - uses: gradle/actions/setup-gradle@v4
         with:
