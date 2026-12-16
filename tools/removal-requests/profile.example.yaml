@@ -1,0 +1,10 @@
+# Copy this file to profile.yaml and fill in your details.
+# profile.yaml is git-ignored. Keep it private.
+profile:
+  first_name: Jane            # required
+  last_name: Example          # required
+  email: jane@example.com     # required: brokers reply here
+  city: Springfield           # optional: helps brokers find your record
+  state: IL                   # optional
+  zip_code: "62701"           # optional
+  phone: ""                   # optional
